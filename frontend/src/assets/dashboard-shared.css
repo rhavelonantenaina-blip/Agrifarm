@@ -335,7 +335,7 @@
 
 /* Compact command-center dashboard. */
 .farm-dashboard { position: relative; isolation: isolate; display: flex; min-height: 100vh; overflow: hidden; background: #f5f7f3; color: #1c2924; padding: 24px; gap: 18px; font-family: var(--af-font-sans); }
-.farm-dashboard::before, .farm-dashboard::after { content: ''; position: fixed; pointer-events: none; z-index: -1; inset: -14vh -12vw; transform-origin: 50% 50%; }
+.farm-dashboard::before, .farm-dashboard::after { content: ''; position: fixed; pointer-events: none; z-index: 0; inset: -14vh -12vw; transform-origin: 50% 50%; }
 .farm-dashboard::before { opacity: .72; background: linear-gradient(105deg, transparent 18%, rgb(210 238 221 / .18) 29%, transparent 38%), linear-gradient(73deg, transparent 41%, rgb(82 174 111 / .22) 48%, rgb(225 245 229 / .35) 51%, transparent 60%), linear-gradient(112deg, transparent 57%, rgb(101 188 130 / .16) 64%, transparent 72%); filter: blur(1px); animation: agri-ribbon-flow 18s ease-in-out infinite alternate; }
 .farm-dashboard::after { opacity: .48; background: radial-gradient(ellipse at 58% 46%, transparent 0 24%, rgb(117 194 141 / .13) 25% 27%, transparent 29% 38%, rgb(198 235 210 / .16) 39% 41%, transparent 43%), linear-gradient(92deg, transparent 45%, rgb(23 129 67 / .16) 50%, transparent 57%); filter: blur(13px); animation: agri-ribbon-breathe 14s ease-in-out infinite alternate; }
 .farm-rail, .farm-workspace { position: relative; z-index: 1; }
@@ -348,7 +348,7 @@
 .rail-button { display: grid; place-items: center; width: 36px; height: 36px; margin: auto; border: 0; border-radius: 11px; background: transparent; color: #8a9691; font-size: 17px; }
 .rail-button:hover, .rail-button.active { color: #fff; background: #147054; box-shadow: 0 5px 12px rgb(20 112 84 / .25); }
 .rail-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.farm-workspace { min-width: 0; flex: 1; max-width: 1440px; margin: 0 auto; background: rgb(255 255 255 / .72); border: 1px solid rgb(255 255 255 / .8); box-shadow: 0 16px 38px rgb(35 47 41 / .08); border-radius: 18px; padding: 0 34px 32px; }
+.farm-workspace { min-width: 0; flex: 1; max-width: 1440px; margin: 0 auto; background: rgb(255 255 255 / .60); border: 1px solid rgb(255 255 255 / .8); box-shadow: 0 16px 38px rgb(35 47 41 / .08); border-radius: 18px; padding: 0 34px 32px; backdrop-filter: blur(7px); }
 .farm-topbar { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #edf0ed; }
 .farm-brand { display: flex; align-items: center; gap: 7px; min-width: 170px; font-size: 14px; color: #1b5f48; }.brand-leaf { display: grid; place-items: center; width: 24px; height: 24px; color: #fff; background: #17775a; border-radius: 50%; font-size: 18px; }
 .top-nav { display: flex; gap: 2px; border-radius: 99px; padding: 4px; background: #f7f8f6; }.top-nav button, .circle-action { border: 0; background: transparent; color: #69746f; font-size: 10px; padding: 8px 10px; border-radius: 99px; }.top-nav button.selected { background: #fff; color: #193c30; font-weight: 700; box-shadow: 0 1px 5px rgb(20 45 33 / .08); }
@@ -372,3 +372,37 @@
 .modal-text { margin: -8px 0 22px; color: #66766d; font-size: 13px; line-height: 1.55; }.task-label { display: block; margin: -7px 0 7px; color: #52635a; font-size: 11px; font-weight: 700; }.task-input { width: 100%; height: 43px; padding: 0 11px; border: 1px solid #d9e4db; border-radius: 9px; color: #20342a; outline: 0; }.task-input:focus { border-color: #237457; box-shadow: 0 0 0 3px rgb(35 116 87 / .12); }
 .modal-actions { display: flex; justify-content: end; gap: 8px; margin-top: 20px; }.modal-primary, .modal-secondary { border: 0; border-radius: 9px; padding: 10px 13px; font-size: 11px; font-weight: 700; }.modal-primary { background: #147054; color: #fff; }.modal-primary:disabled { opacity: .45; cursor: not-allowed; }.modal-secondary { color: #53645a; background: #eef2ee; }
 @media (prefers-reduced-motion: reduce) { .farm-dashboard::before, .farm-dashboard::after { animation: none; } }
+
+/* Larger type and brighter animated canvas. */
+.farm-dashboard { background: #f8fcf8; }
+.farm-dashboard::before { opacity: .98; background: linear-gradient(105deg, transparent 13%, rgb(205 244 218 / .34) 27%, transparent 40%), linear-gradient(73deg, transparent 37%, rgb(48 171 88 / .34) 47%, rgb(226 250 231 / .58) 51%, transparent 63%), linear-gradient(112deg, transparent 55%, rgb(87 193 117 / .30) 65%, transparent 75%); }
+.farm-dashboard::after { opacity: .74; background: radial-gradient(ellipse at 58% 46%, transparent 0 23%, rgb(99 201 127 / .23) 25% 28%, transparent 30% 37%, rgb(194 244 208 / .36) 39% 43%, transparent 46%), linear-gradient(92deg, transparent 43%, rgb(19 147 69 / .28) 50%, transparent 58%); }
+.farm-workspace { background: rgb(255 255 255 / .46); padding: 0 40px 38px; backdrop-filter: blur(4px); }
+.farm-topbar { height: 74px; }.farm-brand { font-size: 16px; }.brand-leaf { width: 28px; height: 28px; }.top-nav button { font-size: 12px; padding: 9px 13px; }.profile-avatar { width: 34px; height: 34px; font-size: 11px; }
+.dashboard-heading { padding: 30px 0 25px; }.dashboard-heading h1 { font-size: 32px; letter-spacing: -1.5px; }.dashboard-heading p { font-size: 14px; }.date-picker, .add-task { font-size: 12px; padding: 12px 15px; }
+.agri-grid { gap: 18px; }.dashboard-card { padding: 20px; border-radius: 17px; background: rgb(255 255 255 / .86); }.card-head span { font-size: 14px; }.card-head small { font-size: 11px; }.card-head button { width: 27px; height: 27px; font-size: 15px; }
+.field-visual { min-height: 165px; padding: 17px; }.field-chip { font-size: 11px; padding: 6px 9px; }.field-visual p { font-size: 11px; }.field-visual strong { font-size: 29px; }.field-visual strong small { font-size: 13px; }.field-meta { font-size: 11px; gap: 16px; }.card-foot { font-size: 12px; }.card-foot button { font-size: 11px; }
+.chart-card { min-height: 291px; }.chart-toggle button { font-size: 10px; padding: 6px 10px; }.bar-chart { height: 195px; }.bar-col { width: 30px; }.bar-col small { font-size: 10px; }.chart-label { font-size: 9px; }.prediction-card { min-height: 202px; }.prediction-value { font-size: 36px; }.prediction-value small { font-size: 16px; }.prediction-actions button { padding: 7px 13px; font-size: 10px; }
+.activity-card { min-height: 230px; }.activity-table-head { font-size: 10px; }.activity-row { padding: 12px 6px; font-size: 11px; }.activity-name { gap: 9px; }.activity-name i { width: 25px; height: 25px; font-size: 13px; }.compact-card, .team-card { min-height: 111px; }.compact-number { font-size: 31px; }.trend-tag { font-size: 10px; }.compact-card p, .team-card p { font-size: 11px; }.avatar-group span, .avatar-group b { width: 31px; height: 31px; font-size: 9px; }
+@media (max-width: 680px) { .farm-workspace { padding: 0 17px 24px; }.dashboard-heading h1 { font-size: 27px; }.dashboard-heading p { font-size: 13px; }.card-head span { font-size: 13px; }.activity-row { font-size: 10px; } }
+
+/* Stronger ink and weight for high-contrast reading. */
+.farm-dashboard, .farm-workspace { color: #10261d; }
+.farm-brand { color: #0b4e38; font-weight: 800; }
+.top-nav button { color: #34463d; font-weight: 650; }
+.top-nav button.selected { color: #10291f; font-weight: 800; }
+.dashboard-heading h1 { color: #10261d; font-weight: 800; }
+.dashboard-heading h1 span { color: #4e5e56; font-weight: 600; }
+.dashboard-heading p { color: #516158; font-weight: 550; }
+.date-picker { color: #263c31; font-weight: 650; }
+.add-task { font-weight: 800; }
+.dashboard-card { color: #142c21; }
+.card-head span { color: #142c21; font-weight: 800; }
+.card-head small { color: #617168; font-weight: 600; }
+.field-visual strong, .prediction-value, .compact-number { color: #0e251b; font-weight: 800; }
+.field-visual strong { color: #fff; }
+.card-foot, .card-foot button { font-weight: 800; }
+.activity-row { color: #41564a; font-weight: 600; }
+.activity-name { color: #1a3327; }.activity-name strong, .activity-row > strong { font-weight: 800; }
+.activity-status { font-weight: 750; }
+.compact-card p, .team-card p { color: #4a5f53; font-weight: 600; }
